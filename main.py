@@ -8,9 +8,7 @@ def main():
     line = LINE.strip()
     assert 1 <= len(line) <= 160
     assert len(line.split()) <= 25
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if not out_dir:
-        out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else "."
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
         path = os.path.join(out_dir, "entry.txt")
